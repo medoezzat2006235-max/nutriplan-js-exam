@@ -1,0 +1,727 @@
+/* =========================================================
+   FitCore Gym | Assignment 2
+   Layout is built with float + clear (no flexbox / grid)
+   ========================================================= */
+
+/* ==================== Global Styles (Reset) ==================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #101828;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+span,
+a {
+  display: inline-block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Clears floated children so the parent keeps its height */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Centers the content of every section horizontally */
+.container {
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Shared section header (heading + paragraph) */
+.title {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.title h2 {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 24px;
+}
+
+.title p {
+  font-size: 20px;
+  line-height: 28px;
+  color: #4a5565;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Shared card colors */
+.card {
+  border: 1px solid;
+}
+
+.card--blue {
+  background-color: #dbeafe;
+  border-color: #bedbff;
+}
+
+.card--emerald {
+  background-color: #d0fae5;
+  border-color: #a4f4cf;
+}
+
+.card--purple {
+  background-color: #f3e8ff;
+  border-color: #e9d4ff;
+}
+
+/* ==================== Hero Section ==================== */
+.hero {
+  height: 600px;
+  padding: 80px 24px;
+  background-image: linear-gradient(to bottom right, #f9fafb, #ffffff);
+}
+
+.hero__content {
+  float: left;
+  width: 50%;
+}
+
+.hero__content h1 {
+  font-size: 60px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 24px;
+}
+
+.hero__content p {
+  font-size: 20px;
+  line-height: 1.625;
+  color: #4a5565;
+  margin-bottom: 32px;
+}
+
+.btn {
+  float: left;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn--primary {
+  padding: 18px 32px;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.btn--outline {
+  padding: 16px 32px;
+  margin-left: 16px;
+  border: 2px solid #d1d5dc;
+  color: #364153;
+}
+
+.hero__image {
+  float: left;
+  width: 50%;
+  padding-top: 29px;
+}
+
+.hero__image img {
+  display: block;
+  width: 384px;
+  height: 384px;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/* ==================== Why Choose Us Section ==================== */
+.why-choose-us {
+  padding: 80px 24px;
+  background-color: #ffffff;
+}
+
+.why-choose-us .title p {
+  max-width: 768px;
+}
+
+.benefit-cards {
+  margin-bottom: 64px;
+}
+
+.benefit-cards .card {
+  float: left;
+  width: calc((100% - 64px) / 3);
+  margin-right: 32px;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.benefit-cards .card:last-child {
+  margin-right: 0;
+}
+
+.card__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.card__icon-shape {
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-color: #ffffff;
+}
+
+.card--blue .card__icon {
+  background-color: #155dfc;
+}
+
+.card--blue .card__icon-shape {
+  border-radius: 8px;
+}
+
+.card--emerald .card__icon {
+  background-color: #009966;
+}
+
+.card--emerald .card__icon-shape {
+  border-radius: 50%;
+}
+
+.card--purple .card__icon {
+  background-color: #9810fa;
+}
+
+.card--purple .card__icon-shape {
+  border-radius: 4px;
+}
+
+.benefit-cards .card h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 16px;
+}
+
+.benefit-cards .card p {
+  font-size: 14px;
+  line-height: 1.625;
+  color: #364153;
+  /* 3 lines of text, keeps the three cards at the same height */
+  min-height: 68.25px;
+}
+
+.more-benefits .image {
+  float: left;
+  width: calc((100% - 48px) / 2);
+  margin-right: 48px;
+}
+
+.more-benefits .image img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border-radius: 12px;
+}
+
+.more-benefits .content {
+  float: left;
+  width: calc((100% - 48px) / 2);
+}
+
+.more-benefits .content h3 {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 24px;
+}
+
+.benefit {
+  padding-left: 24px;
+  border-left: 4px solid #000000;
+  margin-bottom: 16px;
+}
+
+.benefit:last-child {
+  margin-bottom: 0;
+}
+
+.benefit h4 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #101828;
+  margin-bottom: 8px;
+}
+
+.benefit p {
+  color: #4a5565;
+}
+
+/* ==================== Testimonials Section ==================== */
+.testimonials {
+  padding: 80px 24px;
+  background-color: #f9fafb;
+}
+
+.reviews {
+  margin-bottom: 64px;
+}
+
+.reviews .card {
+  float: left;
+  width: calc((100% - 64px) / 3);
+  margin-right: 32px;
+  padding: 32px;
+  border-radius: 12px;
+}
+
+.reviews .card:last-child {
+  margin-right: 0;
+}
+
+.reviews .card--blue {
+  background-color: #eff6ff;
+}
+
+.reviews .card--emerald {
+  background-color: #ecfdf5;
+}
+
+.reviews .card--purple {
+  background-color: #faf5ff;
+}
+
+.card-header {
+  margin-bottom: 24px;
+}
+
+.author-image {
+  float: left;
+  margin-right: 16px;
+}
+
+.author-image img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.author-info {
+  overflow: hidden;
+  padding-top: 6px;
+}
+
+.author-info h4 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #101828;
+}
+
+.author-info p {
+  color: #4a5565;
+}
+
+.card-body blockquote {
+  line-height: 1.625;
+  color: #364153;
+  /* 4 lines of text, keeps the three cards at the same height */
+  min-height: 104px;
+}
+
+.statistics {
+  padding: 48px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.stat {
+  float: left;
+  width: calc((100% - 96px) / 4);
+  margin-right: 32px;
+}
+
+.stat:last-child {
+  margin-right: 0;
+}
+
+.stat__number {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.stat__label {
+  color: #4a5565;
+}
+
+/* ==================== Membership Form Section ==================== */
+.membership-form {
+  padding: 80px 24px;
+  background-color: #ffffff;
+}
+
+.membership-form .container {
+  max-width: 896px;
+}
+
+.membership-form .title {
+  margin-bottom: 48px;
+}
+
+.membership-form .title p {
+  max-width: 672px;
+}
+
+.membership-form form {
+  padding: 48px;
+  background-color: #f9fafb;
+  border-radius: 16px;
+}
+
+.form-group,
+.email,
+.phone,
+.membership,
+.fitness-goals {
+  margin-bottom: 24px;
+}
+
+.fitness-goals {
+  margin-bottom: 30px;
+}
+
+.first-name,
+.last-name {
+  float: left;
+  width: calc((100% - 24px) / 2);
+}
+
+.first-name {
+  margin-right: 24px;
+}
+
+.membership-form label {
+  display: block;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #364153;
+  margin-bottom: 12px;
+}
+
+.membership-form input,
+.membership-form select,
+.membership-form textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 16px 24px;
+  font-size: 18px;
+  line-height: 28px;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid #d1d5dc;
+  border-radius: 8px;
+}
+
+.membership-form select {
+  height: 60px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.membership-form textarea {
+  height: 96px;
+  resize: none;
+}
+
+.membership-form input::placeholder,
+.membership-form textarea::placeholder {
+  color: #99a1af;
+}
+
+.membership-form input:focus,
+.membership-form select:focus,
+.membership-form textarea:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #000000;
+}
+
+.membership-form button {
+  display: block;
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 16px 32px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-note {
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: #4a5565;
+}
+
+/* ==================== Footer ==================== */
+.footer {
+  padding: 80px 24px;
+  background-color: #101828;
+  color: #ffffff;
+}
+
+.footer .content {
+  margin-bottom: 48px;
+}
+
+/* First column is double the width of the other two */
+.footer-info {
+  float: left;
+  width: calc((100% - 96px) / 2 + 32px);
+  margin-right: 32px;
+}
+
+.quick-links,
+.contact-info {
+  float: left;
+  width: calc((100% - 96px) / 4);
+}
+
+.quick-links {
+  margin-right: 32px;
+}
+
+.footer-info h3 {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.footer-info p {
+  font-size: 18px;
+  line-height: 1.625;
+  color: #99a1af;
+  margin-bottom: 24px;
+}
+
+.social-links li {
+  float: left;
+  margin-right: 24px;
+}
+
+.footer a {
+  color: #99a1af;
+}
+
+.quick-links h4,
+.contact-info h4 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.quick-links li {
+  margin-bottom: 12px;
+}
+
+.quick-links li:last-child {
+  margin-bottom: 0;
+}
+
+.contact-item {
+  color: #99a1af;
+  margin-bottom: 12px;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.contact-item__label {
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.copyright {
+  padding-top: 32px;
+  border-top: 1px solid #364153;
+}
+
+.copyright p {
+  float: left;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6a7282;
+}
+
+.copyright__links {
+  float: right;
+}
+
+.copyright__links a {
+  float: left;
+  margin-left: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6a7282;
+}
+
+/* ==================== Smaller Screens ==================== */
+/* Narrower cards need more lines of text to stay equal in height */
+@media (max-width: 1199px) {
+  .benefit-cards .card p {
+    min-height: 91px;
+  }
+
+  .card-header {
+    min-height: 76px;
+  }
+
+  .card-body blockquote {
+    min-height: 130px;
+  }
+}
+
+/* Mobile: stack every column on top of each other */
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+  }
+
+  .hero__content,
+  .hero__image,
+  .benefit-cards .card,
+  .more-benefits .image,
+  .more-benefits .content,
+  .reviews .card,
+  .first-name,
+  .last-name,
+  .footer-info,
+  .quick-links,
+  .contact-info,
+  .copyright p,
+  .copyright__links {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .hero__content h1 {
+    font-size: 48px;
+  }
+
+  .hero__content,
+  .more-benefits .image,
+  .first-name,
+  .footer-info,
+  .quick-links,
+  .copyright p {
+    margin-bottom: 32px;
+  }
+
+  .benefit-cards .card,
+  .reviews .card {
+    margin-bottom: 32px;
+  }
+
+  .benefit-cards .card:last-child,
+  .reviews .card:last-child {
+    margin-bottom: 0;
+  }
+
+  .benefit-cards .card p,
+  .card-header,
+  .card-body blockquote {
+    min-height: 0;
+  }
+
+  .stat {
+    width: calc((100% - 32px) / 2);
+  }
+
+  .stat:nth-child(2n) {
+    margin-right: 0;
+  }
+
+  .stat:nth-child(-n + 2) {
+    margin-bottom: 32px;
+  }
+
+  .first-name {
+    margin-bottom: 24px;
+  }
+
+  .membership-form form {
+    padding: 32px;
+  }
+
+  .copyright {
+    text-align: center;
+  }
+
+  .copyright__links a {
+    float: none;
+    margin: 0 12px;
+  }
+}

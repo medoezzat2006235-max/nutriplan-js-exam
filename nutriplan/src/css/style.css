@@ -1,0 +1,23 @@
+/* Custom styles on top of the compiled Tailwind file (index.css) */
+
+/* Selected meal category card */
+.category-card.active {
+  outline: 2px solid #059669;
+  outline-offset: 1px;
+}
+
+/* Keep the horizontal filter rows tidy */
+#areas-filter,
+#product-categories {
+  scrollbar-width: thin;
+}
+
+/* ~200 cuisines: always one scrollable row, never wrap (also on mobile) */
+#areas-filter {
+  flex-wrap: nowrap !important;
+}
+
+/* Loading / empty states span the whole grid */
+.col-span-full {
+  grid-column: 1 / -1;
+}
